@@ -23,9 +23,9 @@ A second (output) virtual cable may be added later if we decide we need to route
 
 ## Research sources
 
-- https://pubmed.ncbi.nlm.nih.gov/20080545/
-- https://pubmed.ncbi.nlm.nih.gov/21935438/
-- https://pubmed.ncbi.nlm.nih.gov/36534646/
-- https://pmc.ncbi.nlm.nih.gov/articles/PMC12766481/
-- https://pubmed.ncbi.nlm.nih.gov/41199439/
-- https://www.nhs.uk/conditions/tinnitus/
+- [Listening to tailor-made notched music reduces tinnitus loudness and tinnitus-related auditory cortex activity](https://pubmed.ncbi.nlm.nih.gov/20080545/) — PNAS, 2010
+- [Short and intense tailor-made notched music training against tinnitus: the tinnitus frequency matters](https://pubmed.ncbi.nlm.nih.gov/21935438/) — PLoS One, 2011
+- [Efficacy of Tailor-Made Notched Music Training Versus Tinnitus Retraining Therapy in Adults With Chronic Subjective Tinnitus: A Randomized Controlled Clinical Trial](https://pubmed.ncbi.nlm.nih.gov/36534646/) — Ear and Hearing, 2023
+- [Efficacy and safety of a modified sound therapy for patients with subjective tinnitus (MOST): a multicentre, double-blind, randomised controlled trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC12766481/) — EClinicalMedicine, 2025
+- [The Role of Compliance and Cost in Regulating the Effectiveness of Notched Sound Therapy Phone Applications for Tinnitus Relief: Updated Analysis of a Prospective Randomized Control Trial](https://pubmed.ncbi.nlm.nih.gov/41199439/) — Otology & Neurotology, 2026
+- [Tinnitus](https://www.nhs.uk/conditions/tinnitus/) — NHS info page
