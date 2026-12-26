@@ -55,6 +55,36 @@ Later runs start immediately from the saved settings. To change the notch
 frequency, Q, or source, edit `python/settings.json` (or delete it to be
 asked again).
 
+## Testing
+
+Two test suites, both run from the repo root:
+
+```
+python python/test_main.py   # filter math, no audio hardware needed
+python python/test_live.py   # full path through the virtual cable
+```
+
+- **test_main.py** — synthetic signals only: the notch attenuates the target
+  frequency by >30 dB, the passband (1000 Hz) is preserved within ±2%, and
+  blockwise processing with carried filter state matches one-pass filtering
+  exactly (no clicks at block boundaries).
+- **test_live.py** — injects a short quiet test tone into the cable's playback
+  endpoint, captures it from the configured audio source, and verifies the
+  real pipeline attenuates the notch band while preserving the passband.
+  Skips gracefully if the virtual cable is not installed. Note: it plays a
+  few seconds of tone into the cable, so anything routed through it (e.g.
+  Spotify) will hear it.
+
+Latest results (2026-12, VB-Cable, 44.1 kHz):
+
+```
+PASS live test: 4740 Hz band attenuated (14231 -> 30), 1000 Hz preserved (14500 -> 14500)
+PASS test_blockwise_processing_matches_single_pass
+PASS test_notch_attenuates_target_frequency
+PASS test_passband_frequency_is_preserved
+3 tests passed
+```
+
 ## Research sources
 
 - [Listening to tailor-made notched music reduces tinnitus loudness and tinnitus-related auditory cortex activity](https://pubmed.ncbi.nlm.nih.gov/20080545/) — PNAS, 2010
