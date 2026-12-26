@@ -11,9 +11,19 @@ CHANNELS = 2
 # Design the notch filter (second-order IIR)
 b, a = iirnotch(F0, Q, FS)
 
-# Capture from the virtual cable's loopback (system audio input)
-# On Windows, "CABLE Output" is the cable you set as default playback
-capture_dev = sc.get_microphone("CABLE Input ", include_loopback=True)
+def choose_input_source():
+    """Numbered menu of available input sources (mics + speaker loopback)."""
+    sources = sc.all_microphones(include_loopback=True)
+    for i, s in enumerate(sources, 1):
+        print(f"{i}. {s.name}")
+    while True:
+        choice = input(f"Select input source [1-{len(sources)}]: ")
+        if choice.isdigit() and 1 <= int(choice) <= len(sources):
+            return sc.get_microphone(sources[int(choice) - 1].name, include_loopback=True)
+        print("Invalid choice, try again.")
+
+# Capture from the selected input source (e.g. a virtual cable's loopback)
+capture_dev = choose_input_source()
 # Play to your real speakers
 playback_dev = sc.get_speaker("Headphones")   # use the exact name from sc.all_speakers()
 
