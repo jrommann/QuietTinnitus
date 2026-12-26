@@ -2,14 +2,16 @@ import numpy as np
 import soundcard as sc
 from scipy.signal import iirnotch, lfilter
 
-FS = 46000        # sample rate
-F0 = 4740         # notch centre frequency in Hz
-Q = 60            # higher Q = narrower notch (about 158 Hz wide here)
-BLOCK = 2028     # frames per block (lower = less latency, more CPU)
-CHANNELS = 2
+# Audio stream settings
+SAMPLE_RATE_HZ = 46000   # capture/playback sample rate; Windows devices usually run at 48000,
+                         # and a mismatch with the device's native rate causes dropouts
+NOTCH_FREQ_HZ = 4740     # centre frequency of the notch — the tinnitus frequency to attenuate
+NOTCH_Q = 60             # filter sharpness; higher Q = narrower notch (~158 Hz wide at Q=60)
+BLOCK_FRAMES = 2028      # audio frames processed per block; lower = less latency, more CPU
+NUM_CHANNELS = 2         # stereo
 
 # Design the notch filter (second-order IIR)
-b, a = iirnotch(F0, Q, FS)
+b, a = iirnotch(NOTCH_FREQ_HZ, NOTCH_Q, SAMPLE_RATE_HZ)
 
 def choose_input_source():
     """Numbered menu of available input sources (mics + speaker loopback)."""
@@ -28,14 +30,14 @@ capture_dev = choose_input_source()
 playback_dev = sc.default_speaker()
 
 # Filter state, one column per channel, carried across blocks so there are no clicks
-zi = np.zeros((max(len(a), len(b)) - 1, CHANNELS))
+zi = np.zeros((max(len(a), len(b)) - 1, NUM_CHANNELS))
 
-print(f"Notching {F0} Hz. Press Ctrl+C to stop.")
+print(f"Notching {NOTCH_FREQ_HZ} Hz. Press Ctrl+C to stop.")
 try:
-    with capture_dev.recorder(samplerate=FS, channels=CHANNELS, blocksize=BLOCK) as rec, \
-         playback_dev.player(samplerate=FS, channels=CHANNELS, blocksize=BLOCK) as player:
+    with capture_dev.recorder(samplerate=SAMPLE_RATE_HZ, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as rec, \
+         playback_dev.player(samplerate=SAMPLE_RATE_HZ, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as player:
         while True:
-            data = rec.record(numframes=BLOCK)              # float32, shape (BLOCK, 2)
+            data = rec.record(numframes=BLOCK_FRAMES)       # float32, shape (BLOCK_FRAMES, 2)
             filtered, zi = lfilter(b, a, data, axis=0, zi=zi)
             player.play(filtered.astype(np.float32))
 except KeyboardInterrupt:
