@@ -1,4 +1,4 @@
-# Tinnitus
+# QuietTinnitus
 
 A Python program for notched audio: it takes an audio source in, applies a filter to notch out a selected frequency range, and re-outputs the audio to the **default audio output**.
 
