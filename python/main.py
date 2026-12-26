@@ -14,14 +14,26 @@ DEFAULT_SETTINGS = {
 }
 
 def load_settings():
-    """Load settings.json, creating it with defaults on first run."""
+    """Load settings.json. If the file is missing, ask for the notch settings
+    (blank input keeps the default) and save the result."""
     if SETTINGS_FILE.exists():
         try:
             return {**DEFAULT_SETTINGS, **json.loads(SETTINGS_FILE.read_text(encoding='utf-8'))}
         except (json.JSONDecodeError, OSError) as e:
             print(f'Could not read settings.json ({e}), using defaults.')
-    SETTINGS_FILE.write_text(json.dumps(DEFAULT_SETTINGS, indent=2) + '\n', encoding='utf-8')
-    return dict(DEFAULT_SETTINGS)
+    settings = dict(DEFAULT_SETTINGS)
+    for key, prompt in (('notch_freq_hz', 'Notch frequency in Hz'), ('notch_q', 'Notch Q')):
+        while True:
+            raw = input(f"{prompt} [{settings[key]}] (blank = default): ")
+            if raw.strip() == '':
+                break
+            try:
+                settings[key] = int(raw)
+                break
+            except ValueError:
+                print('Please enter a whole number.')
+    save_settings(settings)
+    return settings
 
 def save_settings(settings):
     SETTINGS_FILE.write_text(json.dumps(settings, indent=2) + '\n', encoding='utf-8')
