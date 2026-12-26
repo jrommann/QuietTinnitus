@@ -91,7 +91,12 @@ playback_dev = sc.default_speaker()
 # Filter state, one column per channel, carried across blocks so there are no clicks
 zi = np.zeros((max(len(a), len(b)) - 1, NUM_CHANNELS))
 
-print(f"Notching {NOTCH_FREQ_HZ} Hz. Press Ctrl+C to stop.")
+print('Settings:')
+print(f'  notch frequency: {NOTCH_FREQ_HZ} Hz')
+print(f'  notch Q:         {NOTCH_Q}')
+print(f'  audio source:    {capture_dev.name}')
+print(f'  output:          {playback_dev.name} @ {SAMPLE_RATE_HZ} Hz')
+print('Press Ctrl+C to stop.')
 try:
     with capture_dev.recorder(samplerate=SAMPLE_RATE_HZ, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as rec, \
          playback_dev.player(samplerate=SAMPLE_RATE_HZ, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as player:
