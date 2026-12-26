@@ -79,8 +79,6 @@ def choose_input_source():
             print("Invalid choice, try again.")
         settings['audio_source'] = match.name
         save_settings(settings)
-    else:
-        print(f"Using saved audio source: {match.name}")
     return sc.get_microphone(match.name, include_loopback=True)
 
 # Capture from the selected input source (e.g. a virtual cable's loopback)
