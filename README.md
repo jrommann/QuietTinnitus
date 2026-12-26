@@ -29,3 +29,27 @@ A second (output) virtual cable may be added later if we decide we need to route
 - [Efficacy and safety of a modified sound therapy for patients with subjective tinnitus (MOST): a multicentre, double-blind, randomised controlled trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC12766481/) — EClinicalMedicine, 2025
 - [The Role of Compliance and Cost in Regulating the Effectiveness of Notched Sound Therapy Phone Applications for Tinnitus Relief: Updated Analysis of a Prospective Randomized Control Trial](https://pubmed.ncbi.nlm.nih.gov/41199439/) — Otology & Neurotology, 2026
 - [Tinnitus](https://www.nhs.uk/conditions/tinnitus/) — NHS info page
+
+## License
+
+MIT License
+
+Copyright (c) 2025 Tinnitus Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
