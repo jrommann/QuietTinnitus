@@ -1,10 +1,20 @@
 import numpy as np
 import soundcard as sc
+import sounddevice as sd  # used only to query the device sample rate
 from scipy.signal import iirnotch, lfilter
 
 # Audio stream settings
-SAMPLE_RATE_HZ = 46000   # capture/playback sample rate; Windows devices usually run at 48000,
-                         # and a mismatch with the device's native rate causes dropouts
+def detect_sample_rate():
+    """Native sample rate of the default output device.
+
+    The capture side may run at a different native rate; WASAPI shared mode
+    resamples it to whatever rate the stream uses, so we standardise on the
+    output device's rate — that is what the listener hears.
+    """
+    rate = sd.query_devices(kind='output').get('default_samplerate')
+    return int(rate) if rate else 48000  # fallback if the OS reports no rate
+
+SAMPLE_RATE_HZ = detect_sample_rate()
 NOTCH_FREQ_HZ = 4740     # centre frequency of the notch — the tinnitus frequency to attenuate
 NOTCH_Q = 60             # filter sharpness; higher Q = narrower notch (~158 Hz wide at Q=60)
 BLOCK_FRAMES = 2028      # audio frames processed per block; lower = less latency, more CPU
