@@ -39,6 +39,20 @@ A second (output) virtual cable may be added later if we decide we need to route
    ```
 4. Press **Ctrl+C** to stop.
 
+### Finding your tinnitus frequency
+
+`python python/find_frequency.py` runs a short self-administered pitch-matching
+session (research basis: `docs/tinnitus-frequency-finder-plan.md`). It plays
+tone bursts through your default output device; you adjust the frequency until
+the tone's pitch matches your tinnitus (`+`/`-` to step, `s <hz>` to set,
+`m` to mark a match). The median of five trials is offered for saving into
+`settings.json` as the new notch frequency.
+
+Hearing-safety limits are built in: capped volume, short bursts with gaps,
+a 5-minute session cap, and a 250 Hz–8 kHz range (above 8 kHz, notched-sound
+therapy showed little benefit in research). This is not a hearing test or a
+diagnosis.
+
 ### First run
 
 If `python/settings.json` does not exist yet, the program asks for:
@@ -60,8 +74,9 @@ asked again).
 Two test suites, both run from the repo root:
 
 ```
-python python/test_main.py   # filter math, no audio hardware needed
-python python/test_live.py   # full path through the virtual cable
+python python/test_main.py            # filter math, no audio hardware needed
+python python/test_find_frequency.py  # frequency finder logic, no audio hardware needed
+python python/test_live.py            # full path through the virtual cable
 ```
 
 - **test_main.py** — synthetic signals only: the notch attenuates the target
@@ -74,6 +89,8 @@ python python/test_live.py   # full path through the virtual cable
   Skips gracefully if the virtual cable is not installed. Note: it plays a
   few seconds of tone into the cable, so anything routed through it (e.g.
   Spotify) will hear it.
+- **test_find_frequency.py** — clamping, frequency stepping, tone generation
+  (shape, level cap, spectral peak) and median aggregation.
 
 Latest results (2026-12, VB-Cable, 44.1 kHz):
 
