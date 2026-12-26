@@ -24,8 +24,8 @@ def choose_input_source():
 
 # Capture from the selected input source (e.g. a virtual cable's loopback)
 capture_dev = choose_input_source()
-# Play to your real speakers
-playback_dev = sc.get_speaker("Headphones")   # use the exact name from sc.all_speakers()
+# Play to the default output device
+playback_dev = sc.default_speaker()
 
 # Filter state, one column per channel, carried across blocks so there are no clicks
 zi = np.zeros((max(len(a), len(b)) - 1, CHANNELS))
