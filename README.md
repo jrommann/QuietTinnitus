@@ -29,6 +29,7 @@ A second (output) virtual cable may be added later if we decide we need to route
 - [Efficacy and safety of a modified sound therapy for patients with subjective tinnitus (MOST): a multicentre, double-blind, randomised controlled trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC12766481/) — EClinicalMedicine, 2025
 - [The Role of Compliance and Cost in Regulating the Effectiveness of Notched Sound Therapy Phone Applications for Tinnitus Relief: Updated Analysis of a Prospective Randomized Control Trial](https://pubmed.ncbi.nlm.nih.gov/41199439/) — Otology & Neurotology, 2026
 - [Tinnitus](https://www.nhs.uk/conditions/tinnitus/) — NHS info page
+- [TinniQuiet (Official Site): Sound Therapy App for Tinnitus](https://tinniquiet.com/)
 
 ## License
 
