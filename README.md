@@ -20,6 +20,38 @@ A second (output) virtual cable may be added later if we decide we need to route
 ## Layout
 
 - `python/` — the Python program
+- `python/settings.json` — notch frequency, notch Q, and audio source (created on first run)
+- `requirements.txt` — Python dependencies
+
+## How to use
+
+1. Install a virtual audio cable (e.g. VB-Cable) and route the audio you want
+   notched (e.g. Spotify) to the cable's playback endpoint (**CABLE Input**).
+2. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+3. Run the program:
+   ```
+   python python/main.py
+   ```
+4. Press **Ctrl+C** to stop.
+
+### First run
+
+If `python/settings.json` does not exist yet, the program asks for:
+
+- **Notch frequency in Hz** — your tinnitus frequency; blank keeps the default (4740)
+- **Notch Q** — filter sharpness; blank keeps the default (60)
+
+Your answers are saved to `settings.json`, along with the audio source
+(default: `CABLE Output (VB-Audio Virtual Cable)`). If that device is not
+available, a numbered menu of all input sources is shown and the choice is
+saved too.
+
+Later runs start immediately from the saved settings. To change the notch
+frequency, Q, or source, edit `python/settings.json` (or delete it to be
+asked again).
 
 ## Research sources
 
