@@ -20,3 +20,12 @@ A second (output) virtual cable may be added later if we decide we need to route
 ## Layout
 
 - `python/` — the Python program
+
+## Research sources
+
+- https://pubmed.ncbi.nlm.nih.gov/20080545/
+- https://pubmed.ncbi.nlm.nih.gov/21935438/
+- https://pubmed.ncbi.nlm.nih.gov/36534646/
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC12766481/
+- https://pubmed.ncbi.nlm.nih.gov/41199439/
+- https://www.nhs.uk/conditions/tinnitus/
