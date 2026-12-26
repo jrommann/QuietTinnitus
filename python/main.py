@@ -17,7 +17,10 @@ def detect_sample_rate():
 SAMPLE_RATE_HZ = detect_sample_rate()
 NOTCH_FREQ_HZ = 4740     # centre frequency of the notch — the tinnitus frequency to attenuate
 NOTCH_Q = 60             # filter sharpness; higher Q = narrower notch (~158 Hz wide at Q=60)
-BLOCK_FRAMES = 2028      # audio frames processed per block; lower = less latency, more CPU
+# Audio frames processed per block; lower = less latency, more CPU.
+# Keep >= 100 ms (4410 @ 44.1 kHz): small buffers overrun on some USB mics
+# (e.g. Yeti), making WASAPI drop packets and spam "data discontinuity" warnings.
+BLOCK_FRAMES = 4410
 NUM_CHANNELS = 2         # stereo
 
 # Design the notch filter (second-order IIR)
