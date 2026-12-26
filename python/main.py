@@ -13,6 +13,13 @@ DEFAULT_SETTINGS = {
     'audio_source': 'CABLE Output (VB-Audio Virtual Cable)',  # exact soundcard device name
 }
 
+# Audio frames processed per block; lower = less latency, more CPU.
+# Keep >= 100 ms (4410 @ 44.1 kHz): small buffers overrun on some USB mics
+# (e.g. Yeti), making WASAPI drop packets and spam "data discontinuity" warnings.
+BLOCK_FRAMES = 4410
+NUM_CHANNELS = 2         # stereo
+
+
 def load_settings():
     """Load settings.json. If the file is missing, ask for the notch settings
     (blank input keeps the default) and save the result."""
@@ -35,10 +42,11 @@ def load_settings():
     save_settings(settings)
     return settings
 
+
 def save_settings(settings):
     SETTINGS_FILE.write_text(json.dumps(settings, indent=2) + '\n', encoding='utf-8')
 
-# Audio stream settings
+
 def detect_sample_rate():
     """Native sample rate of the default output device.
 
@@ -49,20 +57,18 @@ def detect_sample_rate():
     rate = sd.query_devices(kind='output').get('default_samplerate')
     return int(rate) if rate else 48000  # fallback if the OS reports no rate
 
-SAMPLE_RATE_HZ = detect_sample_rate()
-settings = load_settings()
-NOTCH_FREQ_HZ = settings['notch_freq_hz']
-NOTCH_Q = settings['notch_q']
-# Audio frames processed per block; lower = less latency, more CPU.
-# Keep >= 100 ms (4410 @ 44.1 kHz): small buffers overrun on some USB mics
-# (e.g. Yeti), making WASAPI drop packets and spam "data discontinuity" warnings.
-BLOCK_FRAMES = 4410
-NUM_CHANNELS = 2         # stereo
 
-# Design the notch filter (second-order IIR)
-b, a = iirnotch(NOTCH_FREQ_HZ, NOTCH_Q, SAMPLE_RATE_HZ)
+def build_filter(notch_freq_hz, notch_q, samplerate):
+    """Design the second-order IIR notch filter; returns (b, a) coefficients."""
+    return iirnotch(notch_freq_hz, notch_q, samplerate)
 
-def choose_input_source():
+
+def filter_block(b, a, data, zi):
+    """Apply the notch to one block (frames × channels), carrying filter state."""
+    return lfilter(b, a, data, axis=0, zi=zi)
+
+
+def choose_input_source(settings):
     """Use the saved audio source if still available, else show a numbered
     menu of input sources (mics + speaker loopback) and save the choice."""
     sources = sc.all_microphones(include_loopback=True)
@@ -81,26 +87,38 @@ def choose_input_source():
         save_settings(settings)
     return sc.get_microphone(match.name, include_loopback=True)
 
-# Capture from the selected input source (e.g. a virtual cable's loopback)
-capture_dev = choose_input_source()
-# Play to the default output device
-playback_dev = sc.default_speaker()
 
-# Filter state, one column per channel, carried across blocks so there are no clicks
-zi = np.zeros((max(len(a), len(b)) - 1, NUM_CHANNELS))
+def main():
+    settings = load_settings()
+    sample_rate = detect_sample_rate()
+    notch_freq = settings['notch_freq_hz']
+    notch_q = settings['notch_q']
 
-print('Settings:')
-print(f'  notch frequency: {NOTCH_FREQ_HZ} Hz')
-print(f'  notch Q:         {NOTCH_Q}')
-print(f'  audio source:    {capture_dev.name}')
-print(f'  output:          {playback_dev.name} @ {SAMPLE_RATE_HZ} Hz')
-print('Press Ctrl+C to stop.')
-try:
-    with capture_dev.recorder(samplerate=SAMPLE_RATE_HZ, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as rec, \
-         playback_dev.player(samplerate=SAMPLE_RATE_HZ, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as player:
-        while True:
-            data = rec.record(numframes=BLOCK_FRAMES)       # float32, shape (BLOCK_FRAMES, 2)
-            filtered, zi = lfilter(b, a, data, axis=0, zi=zi)
-            player.play(filtered.astype(np.float32))
-except KeyboardInterrupt:
-    print("Stopped.")
+    b, a = build_filter(notch_freq, notch_q, sample_rate)
+    # Capture from the selected input source (e.g. a virtual cable's loopback)
+    capture_dev = choose_input_source(settings)
+    # Play to the default output device
+    playback_dev = sc.default_speaker()
+
+    # Filter state, one column per channel, carried across blocks so there are no clicks
+    zi = np.zeros((max(len(a), len(b)) - 1, NUM_CHANNELS))
+
+    print('Settings:')
+    print(f'  notch frequency: {notch_freq} Hz')
+    print(f'  notch Q:         {notch_q}')
+    print(f'  audio source:    {capture_dev.name}')
+    print(f'  output:          {playback_dev.name} @ {sample_rate} Hz')
+    print('Press Ctrl+C to stop.')
+    try:
+        with capture_dev.recorder(samplerate=sample_rate, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as rec, \
+             playback_dev.player(samplerate=sample_rate, channels=NUM_CHANNELS, blocksize=BLOCK_FRAMES) as player:
+            while True:
+                data = rec.record(numframes=BLOCK_FRAMES)       # float32, shape (BLOCK_FRAMES, 2)
+                filtered, zi = filter_block(b, a, data, zi)
+                player.play(filtered.astype(np.float32))
+    except KeyboardInterrupt:
+        print("Stopped.")
+
+
+if __name__ == '__main__':
+    main()
