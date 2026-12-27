@@ -4,6 +4,13 @@
 
 A Python program for notched audio: it takes an audio source in, applies a filter to notch out a selected frequency range, and re-outputs the audio to the **default audio output**.
 
+> **Disclaimer:** QuietTinnitus is a hobby project and is **not a replacement
+> for professional medical help**. It is not a diagnostic tool, does not
+> treat any condition, and provides no medical advice. Tinnitus can have
+> underlying causes that need professional attention — see a doctor or
+> audiologist, especially for persistent, one-sided, or sudden tinnitus.
+> Use this software **at your own risk**.
+
 ## How it works
 
 Audio is routed through the program using a virtual audio cable for input:
